@@ -5,18 +5,15 @@ platform-neutral option schema plus two backends: a NixOS module that installs
 `ipmitool` and/or `flashrom` into `environment.systemPackages` (and, optionally,
 the in-band IPMI kernel modules), and an Arch/system-manager module that
 publishes the same selection as pacman package names for a consumer's own
-reconciler. It also re-exports the `cspd-codec` package from the separate
-`cspd` flake.
+reconciler.
 
 The module never stores a BMC address, credential or transport setting. With
 `ipmitool.inBand = true` it expects the host's own `/dev/ipmi0`; with
 `inBand = false` it only puts the binary on `$PATH` for an out-of-band client,
 which supplies `-H`/`-U`/`-P` itself. A Redfish/HTTPS client is out of scope.
 
-The clean-room browser KVM viewer for AMI MegaRAC-family BMCs lives in the
-separate `corbet-libre/cspd` repository, which this flake consumes as an input.
-Its codec is written; the other client layers and the proxy are not. This
-repository contains no KVM client code and no `nixosModules.kvm` output.
+The codec of the browser KVM viewer (`cspd`) is not packaged here; it ships with its own
+repository's releases. This repository contains no KVM client code and no `nixosModules.kvm` output.
 
 ## Flake outputs
 
@@ -29,7 +26,6 @@ The flake supports `x86_64-linux` and `aarch64-linux`.
 | `nixosModules.ipmiMetrics` | `modules/ipmi-metrics.nix` | NixOS Option: in-band IPMI sensors and event-log textfile metrics writer (see below). Inert unless `nixbmc.ipmiMetrics.enable` is set; also imported, inert by default, by `nixosModules.default`. |
 | `systemManagerModules.nixbmc` | `modules/arch.nix` | Arch/system-manager backend: publishes `archPackages`/`aurPackages`. Installs nothing. |
 | `systemManagerModules.default` | `modules/arch.nix` | Same module as `systemManagerModules.nixbmc`. |
-| `packages.<system>.cspd-codec` | `cspd.packages.<system>.cspd-codec` | Re-export of the codec package from the `cspd` input. |
 | `checks.<system>.eval-tests` | `checks/default.nix` | Evaluation checks for the `nixbmc` option surface (see below). |
 | `checks.<system>.ipmi-metrics-tests` | `checks/default.nix` | Evaluation checks for `nixbmc.ipmiMetrics` (see below). |
 | `formatter.<system>` | `pkgs.nixfmt-rfc-style` | Formatter for `nix fmt`. |
@@ -226,8 +222,6 @@ CI is driven by `.ci/ccid.toml` through the shared `ccid` runner
 `all-systems` and runs only on manual dispatch. Rendered Forgejo workflows live
 in `.forgejo/workflows/`.
 
-The `cspd` codec has no tests in this repository.
-
 ## Repository layout
 
 | Path | Purpose |
@@ -243,8 +237,8 @@ The `cspd` codec has no tests in this repository.
 
 ## Integration with sibling repositories
 
-- Flake inputs: `nixpkgs` (used only by `checks/` and `formatter`, never
-  imposed on consumers) and `cspd`, the separate browser KVM viewer client.
+- Flake inputs: `nixpkgs` only (used by `checks/` and `formatter`, never
+  imposed on consumers).
 - No sibling `nix*` repository is a flake input of this one.
 - No sibling `nix*` repository lists this repository as a flake input (as of
   this revision), and this repository declares no `flake.nix` dependency on

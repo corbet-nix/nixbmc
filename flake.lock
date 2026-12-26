@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "cspd": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798253820,
-        "narHash": "sha256-dYtocbUZx5rFbZatEZu+bHoUDTZI0WcaXr/U+H8CNL4=",
-        "ref": "refs/heads/main",
-        "rev": "8b7ee5a59a1a93a10849edc5144512a4fa597480",
-        "revCount": 11,
-        "type": "git",
-        "url": "https://forge.corbet.ch/corbet-libre/cspd.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://forge.corbet.ch/corbet-libre/cspd.git"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798133650,
@@ -38,7 +18,6 @@
     },
     "root": {
       "inputs": {
-        "cspd": "cspd",
         "nixpkgs": "nixpkgs"
       }
     }
